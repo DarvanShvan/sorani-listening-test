@@ -113,7 +113,8 @@ const NUM = n => String(n).replace(/\d/g, d => "٠١٢٣٤٥٦٧٨٩"[d]);
 let st;
 try { st = JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) { st = null; }
 if (!st) {
-  const g = Math.floor(Math.random() * GROUPS.length);
+  const hm = /^#g([0-9]+)$/.exec(location.hash || "");
+  const g = hm && +hm[1] < GROUPS.length ? +hm[1] : Math.floor(Math.random() * GROUPS.length);
   const shuffle = arr => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   st = { g, info: {}, mos: shuffle(GROUPS[g].mos), ab: shuffle(GROUPS[g].ab).map(p => Math.random() < .5 ? p : [p[1], p[0]]),
          r: {}, c: [], step: "intro", i: 0 };
